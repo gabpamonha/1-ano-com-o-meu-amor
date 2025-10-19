@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1 ano com voce 💕</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <audio id="flipSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_538365b85b.mp3?filename=page-flip-102333.mp3"></audio>
+
+  <div class="book" id="book">
+    <div class="page cover">meu amor...</div>
+
+    <div class="page">
+      <img src="eu i ele rsrs.png" alt="eu te amo">
+      <p>voce é a única pessoa que eu amo, a única que eu vou amar pelo resto da vida, a única pessoa que me fez acreditar tanto...</p>
+    </div>
+
+    <div class="page">
+      <img src="fazendeiros.png" alt="amor da minha vida rsrs">
+      <p>acreditar que vai dar tudo certo, acreditar que todos os meus sonhos um dia vão se realizar, acreditar que eu consigo ser amada, acreditar que eu sou capaz mesmo nos dias em que a única coisa que eu quero fazer é sumir...</p>
+    </div>
+
+    <div class="page">
+      <img src="fumando rsrs.png" alt="voce é meu nenem">
+      <p>até porque, sem você comigo minha vida ia ser totalmente vazia, sem nenhum sentido, eu provavelmente nem teria certeza do que eu quero ser, mas com você aqui eu consigo ter certeza de tudo, eu consigo sentir que as coisas vão sim dar certo e que todos os nossos sonhos um dia vão se realizar...</p>
+    </div>
+
+    <div class="page">
+      <img src="fazendinha.png" alt="todo momento com vc é perfeito">
+      <p>muito obrigada, por cada momento, as risadas, brincadeiras, conversas sérias até as sem nenhum sentido, você é o melhor amigo e o amor que eu sempre quis pra minha vida...</p>
+    </div>
+
+    <div class="page">
+      <img src="sentadinhos.png" alt="EU TE AMOOOOOO">
+      <p>fim.. eu vou te amar para todo o sempre vida 💕</p>
+    </div>
+  </div>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const book = document.getElementById('book');
+    const sound = document.getElementById('flipSound');
+
+    let current = 0;
+
+    book.addEventListener('click', () => {
+      if (current < pages.length) {
+        pages[current].style.transform = 'rotateY(-180deg)';
+        sound.currentTime = 0;
+        sound.play();
+        current++;
+      } else {
+        pages.forEach(p => p.style.transform = 'rotateY(0deg)');
+        current = 0;
+      }
+    });
+
+    pages.forEach((page, i) => {
+      page.style.zIndex = pages.length - i;
+    });
+  </script>
+
+</body>
+</html>
